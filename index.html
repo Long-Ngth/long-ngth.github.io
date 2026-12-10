@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Nguyen CFD portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a CFD (computational fluid dynamics) engineer. Visitors browse case studies on aircraft wing icing, liquid sloshing in a tank compared across two solvers, and fracture mechanics, each with its setup, verification and results. Styled like a scientific plate: white page, dark ink, carmine and prussian blue drawings of an airfoil, a tank and a cracked plate. Also called an engineering portfolio or simulation case-study site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineer's case-study site shown to recruiters
+   IDEA a scientific plate from a technical report: large figure, leader-line callouts
+   PICTURE NACA 0012 airfoil in flow with streamlines, droplet paths and ice horns
+   COLOUR white, ink #10131a, carmine #c1121f, prussian #0b4f8a; night #0f1217
+   TYPE Literata 600 display + Inter text
+   LAYOUT title across top, plate full width beneath; projects alternate figure/text; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mut:light-dark(#4d5361,#a3a9b6);--rule:light-dark(#dfe2e8,#262b35);--pan:light-dark(#f3f5f8,#161a22);--car:light-dark(#c1121f,#ff5a63);--pru:light-dark(#0b4f8a,#5aa7ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:var(--pru)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--rule)}
+nav b{font-family:Literata,serif;font-size:18px}
+nav div{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--car)}
+</style>
+<nav><b>Long Nguyen</b><div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Tools</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:24px}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero p{margin:0;color:var(--mut);font-size:17px;max-width:62ch}
+.plate{position:relative;height:clamp(300px,42vw,500px);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.plate svg text{font:14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13px;color:var(--mut);margin-top:8px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap">
+  <div class="hero">
+    <h1>CFD engineer working on icing, multiphase flow and rotating machinery</h1>
+    <p>I build and verify simulations for real engineering problems: from ice accretion on UAV wings to sloshing tanks and industrial fans. Each case study below shows the setup, how I checked it, and what the results mean.</p>
+  </div>
+  <div class="plate" id="plate"><svg id="hs" role="img" aria-label="NACA 0012 airfoil with streamlines, droplet trajectories and ice horns at the leading edge"></svg></div>
+  <div class="cap"><span>Plate 1. Droplet impingement and ice horn formation on a NACA 0012 section (schematic).</span><span>Ho Chi Minh City, Vietnam</span></div>
+</div></header>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:start;padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--rule)}
+.proj:nth-of-type(even) .fig{order:2}
+.fig{background:var(--pan);border:1px solid var(--rule);aspect-ratio:4/3;position:relative;overflow:hidden}
+.fig svg,.fig video,.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fig figcaption{position:absolute;left:0;right:0;bottom:0;font-size:13px;color:var(--mut);padding:8px 12px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.proj h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--rule);padding:3px 10px;border-radius:99px;color:var(--mut)}
+.proj dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+.proj dt{font-weight:600;font-size:14px;color:var(--pru);padding-top:2px}
+.proj dd{margin:0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:8px}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px)}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .fig{order:0}.proj dl{grid-template-columns:minmax(0,1fr);gap:2px}.proj dd{margin-bottom:10px}}
+</style>
+<main class="band" id="projects" style="padding-top:8px"><div class="wrap">
+  <div class="sec-h"><h2>Case studies</h2><span class="note">Draft text. Figures are schematics until replaced with simulation images and videos.</span></div>
+
+  <article class="proj" id="icing">
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 400 300" aria-label="Airfoil with ice shapes for several flight speeds">
+        <g fill="none" stroke="var(--rule)" stroke-width="1">
+          <path d="M0 150H400"/><path d="M200 0V300"/>
+        </g>
+        <path id="af2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+        <g id="ice2"></g>
+      </svg>
+      <figcaption>Ice shapes at increasing speed (schematic)</figcaption>
+    </figure>
+    <div>
+      <h2>Critical flight speed for ice accretion on UAV wings</h2>
+      <ul class="tags"><li>Master's thesis</li><li>FENSAP-ICE</li><li>NACA 0012</li><li>Selig S1223</li></ul>
+      <dl>
+        <dt>Problem</dt><dd>Small UAVs fly slowly through supercooled clouds, where ice builds up on the wing and cuts lift. The thesis looks for the flight speed at which icing becomes critical for two airfoils.</dd>
+        <dt>Setup</dt><dd>Airflow, droplet impingement and ice accretion solved in FENSAP-ICE with multi-shot ICE3D, then repeated across a range of speeds and icing conditions.</dd>
+        <dt>Verification</dt><dd>Ice profiles on NACA 0012 compared against NASA icing-tunnel shapes (Shin &amp; Bond): ice mass, impingement limits and horn position.</dd>
+        <dt>Outcome</dt><dd>A method for linking speed, ice shape and aerodynamic penalty on a low-Reynolds UAV airfoil.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="proj" id="sloshing">
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 400 300" aria-label="Tank with sloshing free surface, mesh method on the left and particles on the right">
+        <defs><clipPath id="tk"><rect x="50" y="50" width="300" height="200"/></clipPath>
+        <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="var(--pru)" stroke-opacity=".35" stroke-width="1"/></pattern></defs>
+        <g clip-path="url(#tk)">
+          <path id="fs" fill="color-mix(in srgb,var(--pru) 22%,transparent)" d="M50 150 Q200 120 350 170 V250 H50Z">
+            <animate attributeName="d" dur="3.2s" repeatCount="indefinite" values="M50 130 Q200 150 350 175 V250 H50Z;M50 175 Q200 150 350 130 V250 H50Z;M50 130 Q200 150 350 175 V250 H50Z"/>
+          </path>
+          <rect x="50" y="50" width="150" height="200" fill="url(#grid)"/>
+          <g id="pts" fill="var(--pru)"></g>
+        </g>
+        <rect x="50" y="50" width="300" height="200" fill="none" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M200 50V250" stroke="var(--car)" stroke-dasharray="4 4"/>
+        <path d="M150 272H250M150 272l8-5M150 272l8 5M250 272l-8-5M250 272l-8 5" stroke="var(--car)" stroke-width="2" fill="none"/>
+      </svg>
+      <figcaption>Left: mesh (VOF). Right: particles (SPH). Arrow: tank excitation.</figcaption>
+    </figure>
+    <div>
+      <h2>Sloshing tank: mesh-based vs particle-based solvers</h2>
+      <ul class="tags"><li>Course project TR5087</li><li>OpenFOAM</li><li>DualSPHysics v5.4</li><li>Free surface</li></ul>
+      <dl>
+        <dt>Problem</dt><dd>Liquid moving inside a partly filled tank loads the walls and shifts the centre of mass, which matters for ships, trucks and fuel tanks.</dd>
+        <dt>Setup</dt><dd>The same tank and excitation run in OpenFOAM (finite volume, VOF interface capturing) and in DualSPHysics (SPH particles, mDBC walls).</dd>
+        <dt>Verification</dt><dd>Free-surface elevation and wall pressure at probe points compared with each other and with published experimental data; mesh and particle-spacing refinement checked.</dd>
+        <dt>Outcome</dt><dd>Where each method is more accurate, and what each costs in setup time and compute time.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="proj" id="fracture">
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 400 300" aria-label="Plate with a central crack under tension, J-integral contours around the crack tip">
+        <rect x="110" y="60" width="180" height="180" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M165 150H235" stroke="var(--ink)" stroke-width="3"/>
+        <g fill="none" stroke="var(--car)" stroke-width="1.5"><circle cx="235" cy="150" r="10"/><circle cx="235" cy="150" r="20"/><circle cx="235" cy="150" r="30"/></g>
+        <g stroke="var(--pru)" stroke-width="2" fill="var(--pru)" id="arr"></g>
+      </svg>
+      <figcaption>Centre-cracked plate in tension; contours for the J-integral</figcaption>
+    </figure>
+    <div>
+      <h2>Stress intensity at a crack tip: NAFEMS benchmark 1.1</h2>
+      <ul class="tags"><li>Abaqus</li><li>Fracture mechanics</li><li>J-integral</li><li>Benchmark</li></ul>
+      <dl>
+        <dt>Problem</dt><dd>A plate with a central crack under tension: how close does a finite-element model get to the reference value of the mode I stress intensity factor K<sub>I</sub>?</dd>
+        <dt>Setup</dt><dd>Quarter-symmetry model with a focused mesh at the crack tip; K<sub>I</sub> extracted from the J-integral over several contours.</dd>
+        <dt>Verification</dt><dd>Contour independence of J and comparison against the NAFEMS reference solution.</dd>
+        <dt>Outcome</dt><dd>Shows structural analysis next to CFD, and the same habit of checking a model against a known answer.</dd>
+      </dl>
+    </div>
+  </article>
+</div></main>
+
+<style>
+.exp{background:var(--pan);border-block:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 40px;margin-top:20px}
+.cols h3{font-size:20px;margin-bottom:6px}
+.cols p{margin:0;color:var(--mut)}
+</style>
+<section class="band exp" id="experience"><div class="wrap">
+  <div class="sec-h"><h2>Industrial experience</h2><span class="note">CFD Engineer, TechnoStar Vietnam. Client work under NDA: described by type only.</span></div>
+  <div class="cols">
+    <div><h3>Rotating machinery</h3><p>Fan P–Q curves for centrifugal (sirocco) fans; turbine and pump models with rotating zones coupled by AMI (arbitrary mesh interface).</p></div>
+    <div><h3>Wind and buildings</h3><p>Transient wind around building groups in OpenFOAM (pimpleFoam) on a Slurm HPC cluster, with streamline post-processing.</p></div>
+    <div><h3>Heat transfer</h3><p>Conjugate heat transfer with evaporation; external wall heat-flux conditions for thermal storage tanks.</p></div>
+    <div><h3>Software specs</h3><p>Boundary-condition and GUI specifications for in-house CFD and particle solvers; ship-hull meshing rules for energy-saving devices.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 40px;margin-top:16px}
+.tools div{border-top:1px solid var(--ink);padding:10px 0 18px}
+.tools b{display:block;font-size:14px;color:var(--car);margin-bottom:4px}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2 style="font-size:clamp(30px,3.6vw,44px)">Tools and background</h2>
+  <div class="tools">
+    <div><b>Solvers</b>OpenFOAM, ANSYS Fluent, FENSAP-ICE, DualSPHysics, Abaqus, Jupiter-CFD</div>
+    <div><b>Methods</b>Finite volume, VOF, SPH, AMI rotating zones, CHT, icing</div>
+    <div><b>Education</b>BEng Aeronautical Engineering, Vietnam Aviation Academy. MEng (in progress), Ho Chi Minh City University of Technology</div>
+    <div><b>Languages</b>Vietnamese (native), English (B1), Japanese (JLPT N4)</div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 28px}
+footer a{color:var(--bg);font-weight:500;padding:10px 0;display:inline-block}
+footer p{margin:0 0 12px;opacity:.75}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Open to CFD and R&amp;D roles</h2>
+  <p>Links to be filled in: LinkedIn profile, GitHub with case files, email.</p>
+  <div class="links"><a href="https://www.linkedin.com/">LinkedIn</a><a href="https://github.com/">GitHub</a></div>
+</div></footer>
+
+<script>
+{
+const yt=x=>0.6*(0.2969*Math.sqrt(x)-0.126*x-0.3516*x*x+0.2843*x**3-0.1015*x**4);
+const foil=(cx,cy,c)=>{let u='',l='';for(let i=0;i<=60;i++){const t=i/60,x=(1-Math.cos(Math.PI*t))/2;u+=(i?'L':'M')+(cx+x*c).toFixed(1)+' '+(cy-yt(x)*c).toFixed(1);l='L'+(cx+x*c).toFixed(1)+' '+(cy+yt(x)*c).toFixed(1)+l}return u+l.replace(/^L/,'L')+'Z'};
+const horns=(cx,cy,c,k)=>{const h=c*0.05*k;return `M${cx+c*.02} ${cy-c*.035}L${cx-h*.6} ${cy-h*1.2}L${cx-h*.2} ${cy-c*.01}L${cx-h*.35} ${cy}L${cx-h*.2} ${cy+c*.01}L${cx-h*.6} ${cy+h*1.2}L${cx+c*.02} ${cy+c*.035}Z`};
+const s=document.getElementById('hs');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const c=Math.min(W*0.5,H*1.9),cx=W*0.36,cy=H*0.52,sc=c;
+ let g='';
+ for(let k=-5;k<=5;k++){if(!k)continue;const y0=k*0.075;let d='';
+  for(let i=0;i<=80;i++){const x=-0.75+i*(2.1/80);const bump=0.075*Math.exp(-(((x-0.3)/0.42)**2))*Math.exp(-(Math.abs(y0)-0.075)/0.28);const y=y0+Math.sign(y0)*bump;d+=(i?'L':'M')+(cx+x*sc).toFixed(1)+' '+(cy-y*sc).toFixed(1)}
+  g+=`<path d="${d}" fill="none" stroke="var(--pru)" stroke-opacity=".55" stroke-width="1.4"/>`}
+ for(let k=-3;k<=3;k++){const y0=k*0.014;const x1=-0.75,x2=-0.012+Math.abs(k)*0.004;g+=`<path d="M${cx+x1*sc} ${cy-y0*sc*2.4}Q${cx-0.3*sc} ${cy-y0*sc*1.6} ${cx+x2*sc} ${cy-y0*sc}" fill="none" stroke="var(--car)" stroke-width="1.6" stroke-dasharray="2 5"/>`;}
+ g+=`<path d="${horns(cx,cy,c,1)}" fill="var(--pru)" fill-opacity=".85"/>`;
+ g+=`<path d="${foil(cx,cy,c)}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
+ const L=(x1,y1,x2,y2,t,a)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--ink)" stroke-width="1"/><circle cx="${x1}" cy="${y1}" r="2.5" fill="var(--ink)"/><text x="${x2+(a==='end'?-6:6)}" y="${y2+5}" text-anchor="${a||'start'}">${t}</text>`;
+ if(W>=520){
+  g+=L(cx-c*.05,cy-c*.055,cx-c*.05,cy-c*.2,'Ice horn','end');
+  g+=L(cx-c*.35,cy+c*.02,cx-c*.35,cy+c*.17,'Droplet trajectories','end');
+  g+=L(cx+c*.55,cy-c*.04,cx+c*.62,cy-c*.2,'NACA 0012, 12% thick');
+  g+=L(cx+c*1.05,cy-c*.15,W-12,cy-c*.32,'Streamlines','end');
+ }else{g+=L(cx-c*.05,cy-c*.055,cx+c*.1,cy-c*.3,'Ice horn')}
+ s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+const af=document.getElementById('af2');af.setAttribute('d',foil(110,150,250));
+document.getElementById('ice2').innerHTML=[1.6,1.1,0.6].map((k,i)=>`<path d="${horns(110,150,250,k)}" fill="var(--pru)" fill-opacity="${0.25+i*0.3}"/>`).join('');
+
+let seed=7,pts='';const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+for(let x=206;x<350;x+=9)for(let y=134;y<250;y+=9){pts+=`<circle cx="${x+rnd()*2}" cy="${y+rnd()*2}" r="3"/>`}
+const pg=document.getElementById('pts');pg.innerHTML=pts;
+pg.setAttribute('clip-path','url(#fsclip)');
+const defs=document.querySelector('#tk').parentNode;
+defs.insertAdjacentHTML('beforeend','<clipPath id="fsclip"><use href="#fs"/></clipPath>');
+
+document.getElementById('arr').innerHTML=[110,150,200,250,290].map(x=>`<path d="M${x} 56V24M${x} 24l-5 9h10zM${x} 244V276M${x} 276l-5-9h10z"/>`).join('');
+}
+</script>
+</body>
+</html>
