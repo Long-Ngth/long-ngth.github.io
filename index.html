@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,10 +47,21 @@ nav a:hover{color:var(--car)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band"><div class="wrap">
-  <div class="hero">
-    <h1>CFD engineer working on icing, multiphase flow and rotating machinery</h1>
-    <p>I build and verify simulations for real engineering problems: from ice accretion on UAV wings to sloshing tanks and industrial fans. Each case study below shows the setup, how I checked it, and what the results mean.</p>
+<div class="prof">
+  <div class="cover"></div>
+  <div class="pbody">
+    <img class="pav" src="media/avatar.jpg" alt="Portrait of Long Nguyen">
+    <h1>Long Nguyen</h1>
+    <p class="hl">CFD engineer specializing in multiphase flow, rotating machinery and aircraft icing</p>
+    <p class="loc">Ho Chi Minh City, Vietnam · TechnoStar Co., Ltd. · HCMUT</p>
+    <div class="btns">
+      <a class="b1" href="#projects">See case studies</a>
+      <a class="b2" href="https://www.linkedin.com/in/long-nguyen-73a23924a/">LinkedIn</a>
+      <a class="b2" href="https://github.com/Long-Ngth">GitHub</a>
+    </div>
+    <p class="intro">I build and verify simulations for real engineering problems, from water and air inside a rotating pump and liquid sloshing in tanks to crack-tip stresses and ice accretion on UAV wings. Each case study shows the setup, how I checked the results, and what I learned.</p>
   </div>
+</div>
   <div class="plate" id="plate"><svg id="hs" role="img" aria-label="NACA 0012 airfoil with streamlines, droplet trajectories and ice horns at the leading edge"></svg></div>
   <div class="cap"><span>Plate 1. Droplet impingement and ice horn formation on a NACA 0012 section (schematic).</span><span>Ho Chi Minh City, Vietnam</span></div>
 </div></header>
@@ -128,28 +139,40 @@ nav a:hover{color:var(--car)}
     </div>
   </article>
 
-  <article class="proj" id="fracture">
-    <figure class="fig" style="margin:0">
-      <svg viewBox="0 0 400 300" aria-label="Plate with a central crack under tension, J-integral contours around the crack tip">
-        <rect x="110" y="60" width="180" height="180" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
-        <path d="M165 150H235" stroke="var(--ink)" stroke-width="3"/>
-        <g fill="none" stroke="var(--car)" stroke-width="1.5"><circle cx="235" cy="150" r="10"/><circle cx="235" cy="150" r="20"/><circle cx="235" cy="150" r="30"/></g>
-        <g stroke="var(--pru)" stroke-width="2" fill="var(--pru)" id="arr"></g>
-      </svg>
-      <figcaption>Centre-cracked plate in tension; contours for the J-integral</figcaption>
-    </figure>
-    <div>
-      <h2>Stress intensity at a crack tip: NAFEMS benchmark 1.1</h2>
-      <ul class="tags"><li>Abaqus</li><li>Fracture mechanics</li><li>J-integral</li><li>Benchmark</li></ul>
-      <dl>
-        <dt>Problem</dt><dd>A plate with a central crack under tension: how close does a finite-element model get to the reference value of the mode I stress intensity factor K<sub>I</sub>?</dd>
-        <dt>Setup</dt><dd>Quarter-symmetry model with a focused mesh at the crack tip; K<sub>I</sub> extracted from the J-integral over several contours.</dd>
-        <dt>Verification</dt><dd>Contour independence of J and comparison against the NAFEMS reference solution.</dd>
-        <dt>Outcome</dt><dd>Shows structural analysis next to CFD, and the same habit of checking a model against a known answer.</dd>
-      </dl>
-    </div>
-  </article>
-</div></main>
+<article class="proj" id="pump">
+  <figure class="fig" style="margin:0">
+    <svg viewBox="0 0 400 300" aria-label="Closed pump casing partly filled with water, impeller inside a rotating AMI zone">
+      <defs>
+        <clipPath id="pc"><circle cx="200" cy="150" r="108"/></clipPath>
+        <path id="bl" d="M200 133 Q224 112 207 90"/>
+      </defs>
+      <path clip-path="url(#pc)" d="M80 172 Q200 150 320 188 V270 H80Z" fill="color-mix(in srgb,var(--pru) 22%,transparent)"/>
+      <circle cx="200" cy="150" r="110" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="200" cy="150" r="72" fill="none" stroke="var(--car)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none">
+        <animateTransform attributeName="transform" type="rotate" from="0 200 150" to="360 200 150" dur="4s" repeatCount="indefinite"/>
+        <use href="#bl"/>
+        <use href="#bl" transform="rotate(60 200 150)"/>
+        <use href="#bl" transform="rotate(120 200 150)"/>
+        <use href="#bl" transform="rotate(180 200 150)"/>
+        <use href="#bl" transform="rotate(240 200 150)"/>
+        <use href="#bl" transform="rotate(300 200 150)"/>
+      </g>
+      <circle cx="200" cy="150" r="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+    </svg>
+    <figcaption>Rotating zone (dashed) coupled to the static casing by AMI (schematic)</figcaption>
+  </figure>
+  <div>
+    <h2>Water and air in a rotating pump: AMI with VOF</h2>
+    <ul class="tags"><li>OpenFOAM interFoam</li><li>AMI rotating mesh</li><li>Multiphase</li><li>DualSPHysics comparison</li></ul>
+    <dl>
+      <dt>Problem</dt><dd>A closed pump casing partly filled with water. When the impeller spins up, how do water and air redistribute inside the casing, and do a mesh-based and a particle-based solver agree?</dd>
+      <dt>Setup</dt><dd>Geometry cleaned from the DualSPHysics model so both solvers use the same shape. OpenFOAM interFoam (VOF) with an AMI rotating zone in solid-body rotation about the y-axis. The impeller is at rest until 0.5 s, ramps linearly to 19.024 rad/s at 2.5 s, then holds until 6 s. Run in parallel on 32 cores on a Linux cluster.</dd>
+      <dt>Verification</dt><dd>Same geometry and rotation law run in DualSPHysics (SPH) for comparison. Two meshes compared: with and without boundary layers around the rotating zone.</dd>
+      <dt>Lessons</dt><dd>Mesh quality at the AMI interface decides stability. Poor cells and badly matched AMI weights made the first time steps diverge, so I rebuilt the mesh around the interface and simplified the start-up settings.</dd>
+    </dl>
+  </div>
+</article>
 
 <style>
 .exp{background:var(--pan);border-block:1px solid var(--rule)}
@@ -158,7 +181,7 @@ nav a:hover{color:var(--car)}
 .cols p{margin:0;color:var(--mut)}
 </style>
 <section class="band exp" id="experience"><div class="wrap">
-  <div class="sec-h"><h2>Industrial experience</h2><span class="note">CFD Engineer, TechnoStar Vietnam. Client work under NDA: described by type only.</span></div>
+  <div class="sec-h"><h2>Industrial experience</h2><span class="note">CFD Engineer, TechnoStar Vietnam.</span></div>
   <div class="cols">
     <div><h3>Rotating machinery</h3><p>Fan P–Q curves for centrifugal (sirocco) fans; turbine and pump models with rotating zones coupled by AMI (arbitrary mesh interface).</p></div>
     <div><h3>Wind and buildings</h3><p>Transient wind around building groups in OpenFOAM (pimpleFoam) on a Slurm HPC cluster, with streamline post-processing.</p></div>
@@ -175,7 +198,7 @@ nav a:hover{color:var(--car)}
 <section class="band" id="skills"><div class="wrap">
   <h2 style="font-size:clamp(30px,3.6vw,44px)">Tools and background</h2>
   <div class="tools">
-    <div><b>Solvers</b>OpenFOAM, ANSYS Fluent, FENSAP-ICE, DualSPHysics, Abaqus, Jupiter-CFD</div>
+    <div><b>Solvers</b>OpenFOAM, ANSYS Fluent, FENSAP-ICE, DualSPHysics</div>
     <div><b>Methods</b>Finite volume, VOF, SPH, AMI rotating zones, CHT, icing</div>
     <div><b>Education</b>BEng Aeronautical Engineering, Vietnam Aviation Academy. MEng (in progress), Ho Chi Minh City University of Technology</div>
     <div><b>Languages</b>Vietnamese (native), English (B1), Japanese (JLPT N4)</div>
