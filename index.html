@@ -34,33 +34,60 @@ nav div{display:flex;flex-wrap:wrap;gap:4px 20px}
 nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
 nav a:hover{color:var(--car)}
 </style>
-<nav><b>Long Nguyen</b><div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Tools</a><a href="#contact">Contact</a></div></nav>
+<nav><b>Long Nguyen</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Tools</a><a href="#contact">Contact</a></div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:24px}
-.hero h1{font-size:clamp(34px,4.6vw,52px)}
-.hero p{margin:0;color:var(--mut);font-size:17px;max-width:62ch}
+/* About me: minimal academic header */
+.ac{max-width:860px;margin-bottom:clamp(40px,5vw,64px)}
+.ac h1{font-weight:400;font-size:clamp(34px,4.2vw,46px);margin:0 0 8px}
+.ac-role{font-size:18px;margin:0 0 4px}
+.ac-aff{color:var(--mut);font-size:15px;margin:0 0 12px}
+.ac-links{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 32px;padding:0;list-style:none;font-size:15px}
+.ac-links a{display:inline-block;padding:8px 0;text-decoration:none;border-bottom:1px solid currentColor;line-height:1.2}
+.ac-links a:hover{color:var(--car)}
+.ac h2{font-weight:400;font-size:22px;margin:32px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.ac h2:first-of-type{margin-top:0}
+.ac .bio{margin:0 0 12px;max-width:68ch}
+.cv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 20px;margin:0}
+.cv dt{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums;padding-top:1px}
+.cv dd{margin:0}
+.cv dd span{display:block;color:var(--mut);font-size:15px}
+@media(max-width:700px){.cv{grid-template-columns:minmax(0,1fr);gap:0}.cv dd{margin-bottom:12px}}
+
 .plate{position:relative;height:clamp(300px,42vw,500px);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
 .plate svg{position:absolute;inset:0;width:100%;height:100%}
 .plate svg text{font:14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13px;color:var(--mut);margin-top:8px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band"><div class="wrap">
-<div class="prof">
-  <div class="cover"></div>
-  <div class="pbody">
+<section class="ac" id="about">
+  <div>
     <h1>Long Nguyen</h1>
-    <p class="hl">CFD engineer specializing in multiphase flow, rotating machinery and aircraft icing</p>
-    <p class="loc">Ho Chi Minh City, Vietnam · TechnoStar Co., Ltd. · HCMUT</p>
-    <div class="btns">
-      <a class="b1" href="#projects">See case studies</a>
-      <a class="b2" href="https://www.linkedin.com/in/long-nguyen-73a23924a/">LinkedIn</a>
-      <a class="b2" href="https://github.com/Long-Ngth">GitHub</a>
-    </div>
-    <p class="intro">I build and verify simulations for real engineering problems, from water and air inside a rotating pump and liquid sloshing in tanks to crack-tip stresses and ice accretion on UAV wings. Each case study shows the setup, how I checked the results, and what I learned.</p>
+    <p class="ac-role">CFD engineer specializing in multiphase flow, rotating machinery and aircraft icing</p>
+    <p class="ac-aff">Ho Chi Minh City, Vietnam · TechnoStar Co., Ltd. · HCMUT</p>
+    <ul class="ac-links">
+      <li><a href="#projects">Case studies</a></li>
+      <li><a href="https://www.linkedin.com/in/long-nguyen-73a23924a/">LinkedIn</a></li>
+      <li><a href="https://github.com/Long-Ngth">GitHub</a></li>
+    </ul>
+
+    <h2>About me</h2>
+    <p class="bio">Hi, I'm Long. I graduated in Aeronautical Engineering from the Vietnam Aviation Academy in 2023 and have worked in CFD simulation ever since. After two years in industry, I returned to university for a master's degree at Ho Chi Minh City University of Technology (HCMUT).</p>
+    <p class="bio">At TechnoStar, I set up, run and verify industrial CFD simulations, mainly in OpenFOAM. My projects cover multiphase flow with free surfaces, rotating machinery such as pumps and stirred tanks modelled with AMI and moving meshes, and heat transfer. I take each case from geometry and meshing through solver setup to post-processing and verification against reference data. I also test the in-house OpenFOAM-based software, investigate bugs and write technical specifications, which keeps me close to how CFD tools behave from the inside.</p>
+    <p class="bio">My master's research simulates ice accretion on NACA airfoils with Ansys FENSAP-ICE.</p>
+
+    <h2>Education</h2>
+    <dl class="cv">
+      <dt>2025 – now</dt><dd>Master's in Aerospace Engineering<span>Ho Chi Minh City University of Technology (HCMUT). Thesis: ice accretion on NACA airfoils</span></dd>
+      <dt>2023</dt><dd>B.Eng. in Aeronautical Engineering<span>Vietnam Aviation Academy</span></dd>
+    </dl>
+
+    <h2>Experience</h2>
+    <dl class="cv">
+      <dt>2023 – now</dt><dd>CFD Engineer<span>TechnoStar Co., Ltd. OpenFOAM simulation: multiphase flow, rotating machinery, heat transfer, software testing</span></dd>
+    </dl>
   </div>
-</div>
+</section>
   <div class="plate" id="plate"><svg id="hs" role="img" aria-label="NACA 0012 airfoil with streamlines, droplet trajectories and ice horns at the leading edge"></svg></div>
   <div class="cap"><span>Plate 1. Droplet impingement and ice horn formation on a NACA 0012 section (schematic).</span><span>Ho Chi Minh City, Vietnam</span></div>
 </div></header>
@@ -80,10 +107,12 @@ nav a:hover{color:var(--car)}
 .sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:8px}
 .sec-h h2{font-size:clamp(30px,3.6vw,44px)}
 .note{font-size:13px;color:var(--mut)}
+.lede{color:var(--mut);font-size:17px;max-width:70ch;margin:0 0 16px}
 @media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .fig{order:0}.proj dl{grid-template-columns:minmax(0,1fr);gap:2px}.proj dd{margin-bottom:10px}}
 </style>
 <main class="band" id="projects" style="padding-top:8px"><div class="wrap">
   <div class="sec-h"><h2>Case studies</h2><span class="note">Draft text. Figures are schematics until replaced with simulation images and videos.</span></div>
+  <p class="lede">I build and verify simulations for real engineering problems, from ice accretion on UAV wings to liquid sloshing in tanks and water and air inside a rotating pump. Each case study shows the setup, how I checked the results, and what I learned.</p>
 
   <article class="proj" id="icing">
     <figure class="fig" style="margin:0">
@@ -172,6 +201,7 @@ nav a:hover{color:var(--car)}
     </dl>
   </div>
 </article>
+</div></main>
 
 <style>
 .exp{background:var(--pan);border-block:1px solid var(--rule)}
@@ -199,7 +229,7 @@ nav a:hover{color:var(--car)}
   <div class="tools">
     <div><b>Solvers</b>OpenFOAM, ANSYS Fluent, FENSAP-ICE, DualSPHysics</div>
     <div><b>Methods</b>Finite volume, VOF, SPH, AMI rotating zones, CHT, icing</div>
-    <div><b>Education</b>BEng Aeronautical Engineering, Vietnam Aviation Academy. MEng (in progress), Ho Chi Minh City University of Technology</div>
+    <div><b>Computing</b>Linux, parallel runs on HPC clusters (Slurm)</div>
     <div><b>Languages</b>Vietnamese (native), English (B1), Japanese (JLPT N4)</div>
   </div>
 </div></section>
@@ -255,8 +285,6 @@ const pg=document.getElementById('pts');pg.innerHTML=pts;
 pg.setAttribute('clip-path','url(#fsclip)');
 const defs=document.querySelector('#tk').parentNode;
 defs.insertAdjacentHTML('beforeend','<clipPath id="fsclip"><use href="#fs"/></clipPath>');
-
-document.getElementById('arr').innerHTML=[110,150,200,250,290].map(x=>`<path d="M${x} 56V24M${x} 24l-5 9h10zM${x} 244V276M${x} 276l-5-9h10z"/>`).join('');
 }
 </script>
 </body>
